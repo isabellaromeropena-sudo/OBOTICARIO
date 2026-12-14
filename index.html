@@ -6,48 +6,65 @@
 <title>Mi inventario O Boticário</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f1;--card:#fff;--ink:#1d2b24;--mut:#66756c;--line:#dde5de;--g:#1f6b4a;--gt:#fff;--warn:#b4232f;--warnbg:#fdecee;--amb:#8a5a00;--ambbg:#fff3d6;--ok:#1f6b4a;--okbg:#e2f3ea;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--card:#1b2620;--ink:#e8f0ea;--mut:#9bad a2;--mut:#9aaca1;--line:#2c3a32;--g:#4fb888;--gt:#0c1a13;--warn:#ff8f98;--warnbg:#3a1c20;--amb:#f2c466;--ambbg:#3a2f14;--ok:#6fd1a2;--okbg:#17362a}}
+:root{--bg:#f3f6f1;--card:#fff;--ink:#1d2b24;--mut:#5d6c63;--line:#dde5de;--g:#1f6b4a;--gt:#fff;--warn:#b4232f;--warnbg:#fdecee;--amb:#8a5a00;--ambbg:#fff3d6;--ok:#1f6b4a;--okbg:#e2f3ea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a16;--card:#1b2620;--ink:#e8f0ea;--mut:#9aaca1;--line:#2c3a32;--g:#4fb888;--gt:#0c1a13;--warn:#ff8f98;--warnbg:#3a1c20;--amb:#f2c466;--ambbg:#3a2f14;--ok:#6fd1a2;--okbg:#17362a}}
 :root[data-theme="dark"]{--bg:#121a16;--card:#1b2620;--ink:#e8f0ea;--mut:#9aaca1;--line:#2c3a32;--g:#4fb888;--gt:#0c1a13;--warn:#ff8f98;--warnbg:#3a1c20;--amb:#f2c466;--ambbg:#3a2f14;--ok:#6fd1a2;--okbg:#17362a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:16px 14px 90px}
-h1{font-size:1.5rem;margin:4px 0 2px;font-weight:800}
-h2{font-size:1.05rem;margin:22px 0 8px;font-weight:800}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 14px 170px}
+h1{font-size:1.45rem;margin:4px 0 2px;font-weight:800}
+h2{font-size:1.1rem;margin:22px 0 8px;font-weight:800}
+h3{margin:0;font-size:1.05rem}
 .sub{color:var(--mut);margin:0 0 12px}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.sum b{display:block;font-size:1.2rem}.sum span{color:var(--mut);font-size:.85rem}
-.al{border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sum>*{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;display:block;font-weight:400}
+.sum b{display:block;font-size:1.25rem;font-weight:800}.sum span{color:var(--mut);font-size:.85rem}
+.al{border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .al.pay{background:var(--ambbg);color:var(--amb)}.al.late{background:var(--warnbg);color:var(--warn)}.al.cob{background:var(--okbg);color:var(--ok)}
-.al small{display:block;opacity:.85}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 10px}
-.tabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;font-weight:600}
+.al small{display:block}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 12px;padding:2px}
+.tabs button{flex:none;border-radius:20px;padding:7px 14px;font-weight:600}
 .tabs button.on{background:var(--g);color:var(--gt);border-color:var(--g)}
 .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-.it h3{margin:0;font-size:1.05rem}
-.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .m{color:var(--mut);font-size:.88rem}
-.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700;white-space:nowrap}
 .t-ok{background:var(--okbg);color:var(--ok)}.t-w{background:var(--ambbg);color:var(--amb)}.t-r{background:var(--warnbg);color:var(--warn)}
 .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-button,.btn{font:inherit;font-weight:700;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;text-decoration:none;cursor:pointer;min-height:38px;display:inline-flex;align-items:center}
+button,.btn{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 13px;text-decoration:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .p{background:var(--g);color:var(--gt);border-color:var(--g)}
 .d{color:var(--warn)}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.25);padding:12px 20px;border-radius:30px}
-dialog{border:none;border-radius:14px;padding:16px;width:min(94vw,460px);background:var(--card);color:var(--ink)}
+.lnk{border:none;background:none;min-height:36px;padding:4px 2px;text-decoration:underline;font-weight:600}
+.fab{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.25);padding:12px 20px;border-radius:30px;z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{border:none;flex-direction:column;gap:0;font-size:.78rem;color:var(--mut);padding:5px 2px;line-height:1.3}
+nav button i{font-style:normal;font-size:1.25rem}
+nav button.on{background:var(--okbg);color:var(--ok)}
+dialog{border:none;border-radius:16px;padding:16px;width:min(96vw,480px);max-height:92dvh;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
-label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 3px}
-input{width:100%;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog h2{margin-top:0}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:260px;line-height:1.4}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-fieldset{border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:6px 12px 12px}
+.g2>*{min-width:0}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:12px 0 0;padding:6px 12px 12px;min-width:0}
 legend{font-weight:800;padding:0 6px}
-.chk{display:flex;gap:8px;align-items:center;margin:10px 0}.chk input{width:auto}.chk label{margin:0}
-.ab{font-size:.88rem;color:var(--mut);margin-top:6px}
-.foot{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+.chk{display:flex;gap:10px;align-items:center;margin:12px 0}.chk input{width:22px;height:22px;min-height:0;flex:none}.chk label{margin:0}
+.desc{display:grid;grid-template-columns:1fr 84px;gap:6px}
+.line{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.tot{font-size:1.3rem;font-weight:800;margin-top:12px}
+.det{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.pr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.pr>div:last-child{text-align:right;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:7px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;font-weight:700}
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(130px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:10}
+#toast button{background:none;color:inherit;border-color:currentColor}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 </style>
 </head>
@@ -55,54 +72,121 @@ legend{font-weight:800;padding:0 6px}
 <main>
   <h1>Mi inventario O Boticário</h1>
   <p class="sub" id="hoy"></p>
-  <div id="alerts"></div>
-  <div class="sum" id="sum"></div>
-  <div class="tabs" id="tabs"></div>
-  <div id="list"></div>
-  <div class="foot">
-    <button id="exp">Descargar copia de seguridad</button>
-    <button id="imp">Cargar copia</button>
-    <input type="file" id="file" accept=".json" hidden>
-    <button id="out">Cerrar sesión</button>
-  </div>
-</main>
-<button class="p fab" id="add">+ Producto</button>
+  <div class="empty" id="loading">Cargando tus datos…</div>
 
-<dialog id="dp"><form method="dialog" id="fp" onsubmit="return false">
-  <h2 id="dpt" style="margin-top:0">Producto</h2>
-  <label>Nombre del producto</label><input id="name" required>
-  <div class="g2"><div><label>Campaña (ej. 12/2026)</label><input id="camp"></div>
-  <div><label>Fecha límite de pago</label><input id="due" type="date"></div>
-  <div><label>Precio de costo</label><input id="cost" type="number" min="0" inputmode="numeric"></div>
-  <div><label>Precio de venta</label><input id="price" type="number" min="0" inputmode="numeric"></div></div>
-  <div class="m" id="util" style="margin-top:6px"></div>
-  <div class="chk"><input type="checkbox" id="paid"><label for="paid">Ya le pagué este producto a O Boticário</label></div>
-  <fieldset><legend>Venta</legend>
-    <div class="chk"><input type="checkbox" id="sold"><label for="sold">Ya lo vendí</label></div>
-    <div id="sf">
-      <label>Cliente</label><input id="buyer">
-      <div class="g2"><div><label>Celular</label><input id="phone" type="tel" inputmode="tel"></div>
-      <div><label>Fecha de venta</label><input id="sdate" type="date"></div></div>
+  <section id="v-inicio" hidden></section>
+
+  <section id="v-clientes" hidden>
+    <input type="search" id="qc" placeholder="🔍 Buscar cliente o celular" aria-label="Buscar cliente">
+    <div class="tabs" id="tc"></div>
+    <div id="lc"></div>
+  </section>
+
+  <section id="v-productos" hidden>
+    <input type="search" id="qp" placeholder="🔍 Buscar producto, campaña o cliente" aria-label="Buscar producto">
+    <div class="tabs" id="tp"></div>
+    <div id="lp"></div>
+  </section>
+
+  <section id="v-resumen" hidden>
+    <label for="mes">Ver ventas de</label><select id="mes"></select>
+    <div id="res"></div>
+    <h2>Ajustes y copia de seguridad</h2>
+    <label for="yo">Tu nombre (para firmar los mensajes de WhatsApp)</label><input id="yo" placeholder="Ej. Martha">
+    <div class="act">
+      <button id="exp">Descargar copia de seguridad</button>
+      <button id="imp">Cargar copia</button>
+      <input type="file" id="file" accept=".json" hidden>
+      <button id="out">Cerrar sesión</button>
     </div>
+  </section>
+</main>
+
+<button class="p fab" id="fab" hidden></button>
+<nav id="nav" hidden></nav>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button id="tbtn">Deshacer</button></div>
+
+<!-- Nueva venta -->
+<dialog id="dv"><form onsubmit="return false">
+  <h2>Nueva venta</h2>
+  <label for="vb">¿A quién le vendiste?</label><input id="vb" list="clist" autocomplete="off" placeholder="Nombre del cliente">
+  <datalist id="clist"></datalist>
+  <div class="g2"><div><label for="vp">Celular</label><input id="vp" type="tel" inputmode="tel"></div>
+  <div><label for="vd">Fecha de venta</label><input id="vd" type="date"></div></div>
+  <fieldset><legend>Productos</legend>
+    <div id="vlines"></div>
+    <label for="vpick">Agregar de lo que tienes disponible</label><select id="vpick"></select>
+    <div class="act"><button type="button" id="vnew">+ Producto por encargo (no lo tengo aún)</button></div>
   </fieldset>
-  <div class="act"><button class="p" id="save">Guardar</button><button id="cx1">Cancelar</button></div>
+  <div id="venc" class="g2" hidden><div><label for="vcamp">Campaña del encargo</label><input id="vcamp" placeholder="12/2026"></div>
+  <div><label for="vdue">Pagar a O Boticário antes de</label><input id="vdue" type="date"></div></div>
+  <div class="chk"><input type="checkbox" id="vent"><label for="vent">Ya se lo entregué</label></div>
+  <div class="tot" id="vtot"></div>
+  <label for="vab">¿Cuánto te pagó hoy?</label>
+  <div class="g2"><input id="vab" class="money" inputmode="numeric" placeholder="0"><button type="button" id="vall">Pagó todo</button></div>
+  <div class="act"><button class="p" id="vsave">Guardar venta</button><button type="button" data-close>Cancelar</button></div>
 </form></dialog>
 
-<dialog id="dl"><form method="dialog" onsubmit="return false">
-  <h2 style="margin-top:0">Entrar a mi inventario</h2>
+<!-- Producto -->
+<dialog id="dp"><form onsubmit="return false">
+  <h2 id="dpt">Producto</h2>
+  <label for="name">Nombre del producto</label><input id="name" list="plist" autocomplete="off">
+  <datalist id="plist"></datalist>
+  <div class="g2">
+    <div><label for="cost">Te cuesta</label><input id="cost" class="money" inputmode="numeric"></div>
+    <div><label for="price">Precio de venta</label><input id="price" class="money" inputmode="numeric"></div>
+    <div><label for="camp">Campaña (ej. 12/2026)</label><input id="camp"></div>
+    <div><label for="due">Fecha límite de pago</label><input id="due" type="date"></div>
+  </div>
+  <div id="qtyw"><label for="qty">¿Cuántas unidades?</label><input id="qty" type="number" min="1" max="100" inputmode="numeric"></div>
+  <div class="chk" id="allw"><input type="checkbox" id="all"><label for="all" id="alll"></label></div>
+  <div class="chk"><input type="checkbox" id="paid"><label for="paid">Ya se lo pagué a O Boticário</label></div>
+  <fieldset id="sf"><legend>Venta</legend>
+    <label for="buyer">Cliente</label><input id="buyer" list="clist">
+    <div class="g2"><div><label for="phone">Celular</label><input id="phone" type="tel" inputmode="tel"></div>
+    <div><label for="sdate">Fecha de venta</label><input id="sdate" type="date"></div></div>
+    <label for="descv">Descuento</label>
+    <div class="desc"><input id="descv" inputmode="numeric" placeholder="0"><select id="desct" aria-label="Tipo de descuento"><option value="%">%</option><option value="$">$</option></select></div>
+    <div class="chk"><input type="checkbox" id="ent"><label for="ent">Ya se lo entregué</label></div>
+    <button type="button" class="d" id="unsell">Anular venta (vuelve al inventario)</button>
+  </fieldset>
+  <div class="tot" id="util"></div>
+  <div class="act"><button class="p" id="save">Guardar</button><button type="button" data-close>Cancelar</button></div>
+</form></dialog>
+
+<!-- Abono -->
+<dialog id="da"><form onsubmit="return false">
+  <h2>Registrar abono</h2>
+  <div id="dai"></div>
+  <div class="g2"><div><label for="aval">¿Cuánto abonó?</label><input id="aval" class="money" inputmode="numeric"></div>
+  <div><label for="adate">Fecha</label><input id="adate" type="date"></div></div>
+  <div class="m" style="margin-top:8px">Se descuenta primero de lo más antiguo.</div>
+  <div class="act"><button class="p" id="asave">Guardar abono</button><button type="button" data-close>Cancelar</button></div>
+</form></dialog>
+
+<!-- Datos del cliente -->
+<dialog id="dc"><form onsubmit="return false">
+  <h2>Datos del cliente</h2>
+  <label for="cn">Nombre</label><input id="cn">
+  <label for="cp">Celular</label><input id="cp" type="tel" inputmode="tel">
+  <div class="act"><button class="p" id="csave">Guardar</button><button type="button" data-close>Cancelar</button></div>
+</form></dialog>
+
+<!-- Mensaje de WhatsApp -->
+<dialog id="dw"><form onsubmit="return false">
+  <h2 id="dwt">Mensaje</h2>
+  <div class="m" style="margin-bottom:6px">Puedes cambiar lo que quieras antes de enviarlo.</div>
+  <textarea id="wtxt" aria-label="Mensaje"></textarea>
+  <div class="act"><button class="p" type="button" id="wsend">Abrir WhatsApp</button><button type="button" id="wother">Otra versión</button><button type="button" id="wcopy">Copiar</button><button type="button" data-close>Cerrar</button></div>
+</form></dialog>
+
+<dialog id="dl"><form onsubmit="return false">
+  <h2>Entrar a mi inventario</h2>
   <div class="m">Tus datos se guardan en la nube y los ves igual desde cualquier celular.</div>
-  <label>Correo</label><input id="lemail" type="email" autocomplete="username">
-  <label>Contraseña</label><input id="lpass" type="password" autocomplete="current-password">
+  <label for="lemail">Correo</label><input id="lemail" type="email" autocomplete="username">
+  <label for="lpass">Contraseña</label><input id="lpass" type="password" autocomplete="current-password">
   <div class="d" id="lerr" style="margin-top:8px"></div>
-  <div class="act"><button class="p" id="lin">Entrar</button><button id="lnew">Crear cuenta</button></div>
-</form></dialog>
-
-<dialog id="da"><form method="dialog" onsubmit="return false">
-  <h2 style="margin-top:0" id="dat">Registrar abono</h2>
-  <div class="m" id="dai"></div>
-  <div class="g2"><div><label>Valor del abono</label><input id="aval" type="number" min="1" inputmode="numeric"></div>
-  <div><label>Fecha</label><input id="adate" type="date"></div></div>
-  <div class="act"><button class="p" id="asave">Guardar abono</button><button id="cx2">Cancelar</button></div>
+  <div class="act"><button class="p" id="lin">Entrar</button><button type="button" id="lnew">Crear cuenta</button></div>
 </form></dialog>
 
 <script type="module">
@@ -113,96 +197,386 @@ const firebaseConfig={apiKey:"AIzaSyBAtLIrZuQTzbljuZ7zPNLfv4TtJIAAp-M",authDomai
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const fdb=initializeFirestore(app,{localCache:persistentLocalCache()});
-let ref=null,unsub=null;
+
+/* ---------- Estado ---------- */
+let ref=null,unsub=null,loaded=false;
+let items=[],cfg={},view='inicio',fc='deben',fp='stock',editId=null,abKey=null,cliKey=null,lines=[],wa={},openC=new Set();
 const $=s=>document.querySelector(s);
-let items=[],filter='all',editId=null,abId=null;
-function save(){if(!ref)return;setDoc(ref,{items}).catch(()=>alert('No se pudo guardar en la nube. Revisa tu conexión.'))}
-const money=n=>'$'+Math.round(n||0).toLocaleString('es-CO');
+function save(){if(!ref||!loaded)return;setDoc(ref,{items,cfg}).catch(()=>alert('No se pudo guardar en la nube. Revisa tu conexión.'))}
+
+/* ---------- Utilidades ---------- */
+const money=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n||0)).toLocaleString('es-CO');
+const num=s=>+String(s??'').replace(/\D/g,'')||0;
+const fmt=n=>n?Math.round(n).toLocaleString('es-CO'):'';
+const dval=(v,t)=>t==='%'?parseFloat(String(v).replace(',','.').replace(/[^\d.]/g,''))||0:num(v);
+const dfmt=(v,t)=>t==='%'?(v?String(v).replace('.',','):''):fmt(v);
+const gain=t=>util(t)<0?`<span class="d">⚠️ pierdes ${money(-util(t))}</span>`:`ganas ${money(util(t))}`;
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const days=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
 const fdate=d=>d?new Date(d+'T00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'}):'—';
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+const digits=s=>String(s||'').replace(/\D/g,'').slice(-10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const plural=(n,a,b)=>n+' '+(n===1?a:b);
+function dueText(d){const n=days(d);return n<0?'vencido hace '+plural(-n,'día','días'):n==0?'vence HOY':n==1?'vence mañana':'vence en '+n+' días'}
+const since=d=>{if(!d)return 'sin fecha';const n=-days(d);return n<=0?'desde hoy':n==1?'desde ayer':'hace '+n+' días'};
+
+/* ---------- Cálculos (los productos viejos no tienen descuento: queda en 0) ---------- */
+const discount=i=>{const v=+i.descv||0;return Math.min(i.price||0,i.desct==='%'?Math.round((i.price||0)*Math.min(v,100)/100):v)};
+const final=i=>(i.price||0)-discount(i);
 const abonado=i=>(i.abonos||[]).reduce((s,a)=>s+a.a,0);
-const saldo=i=>i.price-abonado(i);
-const util=i=>i.price-i.cost;
-const wa=(i,txt)=>{let p=String(i.phone||'').replace(/\D/g,'');if(p.length===10)p='57'+p;return 'https://wa.me/'+p+'?text='+encodeURIComponent(txt)};
-function dueText(d){const n=days(d);return n<0?'vencido hace '+(-n)+(n==-1?' día':' días'):n==0?'vence HOY':n==1?'vence mañana':'vence en '+n+' días'}
+const saldo=i=>i.sold?Math.max(0,final(i)-abonado(i)):0;
+const util=i=>final(i)-(i.cost||0);
+const sum=(L,f)=>L.reduce((s,i)=>s+f(i),0);
+const pending=i=>i.sold&&i.entregado===false;
 
+/* ---------- Clientes: se agrupan por nombre; el celular separa a dos personas con el mismo nombre ---------- */
+function clients(){
+  const sold=items.filter(i=>i.sold),phones={};
+  sold.forEach(i=>{const n=norm(i.buyer);phones[n]=phones[n]||new Set();if(digits(i.phone))phones[n].add(digits(i.phone))});
+  const map=new Map();
+  sold.forEach(i=>{const n=norm(i.buyer),k=n+(phones[n].size>1||!n?'|'+digits(i.phone):'');
+    if(!map.has(k))map.set(k,{key:k,name:String(i.buyer||'').trim()||'Sin nombre',phone:'',items:[]});
+    const c=map.get(k);c.items.push(i);if(i.phone)c.phone=i.phone});
+  return [...map.values()].map(c=>{
+    c.items.sort((a,b)=>(a.sdate||'').localeCompare(b.sdate||''));
+    c.saldo=sum(c.items,saldo);
+    const d=c.items.filter(i=>saldo(i)>0);c.since=d.length?d[0].sdate||'':null;
+    return c});
+}
+const byDebt=(a,b)=>(a.since||'9').localeCompare(b.since||'9');
+const client=k=>clients().find(c=>c.key===k);
+
+/* ---------- Productos iguales disponibles ---------- */
+function groups(list){
+  const m=new Map();
+  list.forEach(i=>{const k=JSON.stringify([norm(i.name),i.cost,i.price,i.camp||'',i.due||'',!!i.paid]);if(!m.has(k))m.set(k,[]);m.get(k).push(i)});
+  return [...m.values()].sort((a,b)=>norm(a[0].name).localeCompare(norm(b[0].name)));
+}
+
+/* ---------- Pantallas ---------- */
 function render(){
-  $('#hoy').textContent='Hoy es '+new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
-  // alertas
-  const pay=items.filter(i=>!i.paid&&i.due&&days(i.due)<=7).sort((a,b)=>a.due.localeCompare(b.due));
-  const cob=items.filter(i=>i.sold&&saldo(i)>0);
-  let h='';
-  pay.forEach(i=>{const late=days(i.due)<0;h+=`<div class="al ${late?'late':'pay'}"><div><b>Pagar a O Boticário: ${esc(i.name)}</b><small>${dueText(i.due)} · ${money(i.cost)}${i.camp?' · Campaña '+esc(i.camp):''}</small></div><button data-a="paid" data-id="${i.id}">Ya pagué</button></div>`});
-  cob.forEach(i=>{h+=`<div class="al cob"><div><b>Cobrar a ${esc(i.buyer||'cliente')}: ${money(saldo(i))}</b><small>${esc(i.name)}${i.sdate?' · vendido '+fdate(i.sdate):''}</small></div>${i.phone?`<a class="btn" target="_blank" rel="noopener" href="${wa(i,'Hola '+(i.buyer||'')+', te recuerdo el saldo pendiente de '+money(saldo(i))+' por '+i.name+'. ¡Gracias!')}">WhatsApp</a>`:''}</div>`});
-  $('#alerts').innerHTML=h?'<h2 style="margin-top:6px">Pendientes</h2>'+h:'';
-  // resumen
-  const vend=items.filter(i=>i.sold);
-  $('#sum').innerHTML=`<div><b>${items.filter(i=>!i.sold).length}</b><span>en inventario</span></div><div><b>${money(cob.reduce((s,i)=>s+saldo(i),0))}</b><span>por cobrar</span></div><div><b>${money(vend.reduce((s,i)=>s+util(i),0))}</b><span>utilidad de lo vendido</span></div><div><b>${money(items.filter(i=>!i.paid).reduce((s,i)=>s+i.cost,0))}</b><span>por pagar a O Boticário</span></div>`;
-  // tabs
-  const T=[['all','Todos'],['stock','En inventario'],['sold','Vendidos'],['cob','Por cobrar'],['pay','Por pagar']];
-  $('#tabs').innerHTML=T.map(t=>`<button class="${filter==t[0]?'on':''}" data-f="${t[0]}">${t[1]}</button>`).join('');
-  let L=items.slice().sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));
-  if(filter=='stock')L=L.filter(i=>!i.sold);
-  if(filter=='sold')L=L.filter(i=>i.sold);
-  if(filter=='cob')L=L.filter(i=>i.sold&&saldo(i)>0);
-  if(filter=='pay')L=L.filter(i=>!i.paid);
-  $('#list').innerHTML=L.length?L.map(card).join(''):'<div class="empty">No hay productos aquí. Toca “+ Producto” para agregar el primero.</div>';
-}
-function card(i){
-  const n=i.due?days(i.due):99;
-  const pagoTag=i.paid?'<span class="tag t-ok">Pagado a O Boticário</span>':`<span class="tag ${n<0?'t-r':n<=7?'t-w':'t-ok'}">Pagar: ${fdate(i.due)}${i.due?' ('+dueText(i.due)+')':''}</span>`;
-  let v='';
-  if(i.sold){
-    const s=saldo(i);
-    v=`<div style="margin-top:8px"><b>Vendido a ${esc(i.buyer||'—')}</b> <span class="m">${esc(i.phone||'')} · ${fdate(i.sdate)}</span><br>
-    <span class="tag ${s>0?'t-w':'t-ok'}">${s>0?'Debe '+money(s):'Pagado completo'}</span> <span class="m">Abonado ${money(abonado(i))} de ${money(i.price)}</span>
-    ${(i.abonos||[]).length?'<div class="ab">'+i.abonos.map(a=>`${fdate(a.d)}: ${money(a.a)}`).join(' · ')+'</div>':''}</div>`;
-  }
-  return `<div class="it"><div class="row"><h3>${esc(i.name)}</h3><span class="tag ${i.sold?'t-ok':'t-w'}">${i.sold?'Vendido':'En inventario'}</span></div>
-  <div class="m">Campaña ${esc(i.camp||'—')} · Costo ${money(i.cost)} · Venta ${money(i.price)} · <b>Utilidad ${money(util(i))}</b></div>
-  <div style="margin-top:6px">${pagoTag}</div>${v}
-  <div class="act">${i.sold&&saldo(i)>0?`<button class="p" data-a="ab" data-id="${i.id}">Abonar</button>`:''}${!i.paid?`<button data-a="paid" data-id="${i.id}">Ya pagué a O Boticário</button>`:''}<button data-a="edit" data-id="${i.id}">Editar</button><button class="d" data-a="del" data-id="${i.id}">Eliminar</button></div></div>`;
+  const h=new Date().getHours();
+  $('#hoy').textContent=(h<12?'¡Buenos días':h<19?'¡Buenas tardes':'¡Buenas noches')+(cfg.nombre?', '+cfg.nombre:'')+'! Hoy es '+new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+  $('#loading').hidden=loaded;$('#nav').hidden=!loaded;
+  ['inicio','clientes','productos','resumen'].forEach(v=>$('#v-'+v).hidden=!loaded||v!==view);
+  $('#fab').hidden=!loaded||view==='resumen';
+  $('#fab').textContent=view==='productos'?'+ Agregar producto':'+ Nueva venta';
+  $('#nav').innerHTML=[['inicio','🏠','Inicio'],['clientes','👥','Clientes'],['productos','🧴','Productos'],['resumen','📊','Resumen']].map(([v,ic,t])=>`<button class="${view==v?'on':''}" data-v="${v}"><i aria-hidden="true">${ic}</i>${t}</button>`).join('');
+  if(!loaded)return;
+  const C=clients();
+  $('#clist').innerHTML=C.filter(c=>c.name!=='Sin nombre').map(c=>`<option value="${esc(c.name)}">`).join('');
+  $('#plist').innerHTML=[...new Map(items.map(i=>[norm(i.name),i.name])).values()].map(n=>`<option value="${esc(n)}">`).join('');
+  ({inicio:renderHome,clientes:renderClients,productos:renderProducts,resumen:renderSummary})[view](C);
 }
 
+function renderHome(C){
+  if(!items.length){$('#v-inicio').innerHTML='<div class="empty">Aún no hay nada registrado.<br>Toca “+ Nueva venta” o agrega tu mercancía en “Productos”.</div>';return}
+  const mes=today().slice(0,7),vm=items.filter(i=>i.sold&&(i.sdate||'').startsWith(mes));
+  let h=`<div class="sum">
+  <button data-go="cob"><b>${money(sum(C,c=>c.saldo))}</b><span>te deben ›</span></button>
+  <button data-go="pay"><b>${money(sum(items.filter(i=>!i.paid),i=>i.cost||0))}</b><span>debes a O Boticário ›</span></button>
+  <button data-go="stock"><b>${items.filter(i=>!i.sold).length}</b><span>productos disponibles ›</span></button>
+  <button data-go="res"><b>${money(sum(vm,util))}</b><span>utilidad de este mes ›</span></button></div>`;
+  // pagos a O Boticário, agrupados por campaña y fecha
+  const pay=new Map();
+  items.filter(i=>!i.paid&&i.due&&days(i.due)<=10).sort((a,b)=>a.due.localeCompare(b.due)).forEach(i=>{const k=JSON.stringify([i.due,i.camp||'']);if(!pay.has(k))pay.set(k,[]);pay.get(k).push(i)});
+  if(pay.size){h+='<h2>Pagos a O Boticário</h2>';pay.forEach((L,k)=>{const i=L[0];h+=`<div class="al ${days(i.due)<0?'late':'pay'}"><div><b>${i.camp?'Campaña '+esc(i.camp):'Sin campaña'}: ${money(sum(L,x=>x.cost||0))}</b><small>${plural(L.length,'producto','productos')} · ${dueText(i.due)}</small></div><button data-a="paygroup" data-k="${esc(k)}">Ya pagué</button></div>`})}
+  const deb=C.filter(c=>c.saldo>0).sort(byDebt);
+  if(deb.length){h+='<h2>Por cobrar (primero lo más antiguo)</h2>'+deb.slice(0,5).map(c=>`<div class="al cob"><div><b>${esc(c.name)}: ${money(c.saldo)}</b><small>Debe ${since(c.since)}</small></div><button data-a="wcob" data-k="${esc(c.key)}">💬 Recordar</button></div>`).join('');
+    if(deb.length>5)h+=`<button class="lnk" data-go="cob">Ver los ${deb.length} que te deben</button>`}
+  const ent=C.map(c=>({c,L:c.items.filter(pending)})).filter(x=>x.L.length);
+  if(ent.length)h+='<h2>Por entregar</h2>'+ent.map(({c,L})=>`<div class="it"><b>${esc(c.name)}</b><div class="m">${L.map(i=>esc(i.name)).join(', ')}</div><div class="act"><button data-a="went" data-k="${esc(c.key)}">💬 Avisar</button><button data-a="deliver" data-k="${esc(c.key)}">Ya entregué</button></div></div>`).join('');
+  if(!pay.size&&!deb.length&&!ent.length)h+='<div class="empty">Todo al día. ¡Muy bien! 🎉</div>';
+  $('#v-inicio').innerHTML=h;
+}
+
+const chips=(el,list,cur,attr)=>$(el).innerHTML=list.map(([k,t])=>`<button class="${cur==k?'on':''}" data-${attr}="${k}">${t}</button>`).join('');
+
+function renderClients(C){
+  chips('#tc',[['deben','Me deben'],['todos','Todos']],fc,'fc');
+  const q=norm($('#qc').value);
+  let L=C.filter(c=>fc==='todos'||c.saldo>0).filter(c=>norm(c.name+' '+c.phone).includes(q));
+  L.sort(fc==='deben'?byDebt:(a,b)=>norm(a.name).localeCompare(norm(b.name)));
+  $('#lc').innerHTML=L.length?L.map(clientCard).join(''):`<div class="empty">${C.length?'No hay clientes en esta lista.':'Cuando registres ventas, tus clientes aparecen aquí.'}</div>`;
+}
+function clientCard(c){
+  const open=openC.has(c.key),k=esc(c.key);
+  let det='';
+  if(open){
+    const pays=new Map();
+    c.items.forEach(i=>(i.abonos||[]).forEach((a,n)=>{const id=a.g||i.id+':'+n;const p=pays.get(id)||{id,a:0,d:a.d};p.a+=a.a;pays.set(id,p)}));
+    det=`<div class="det">${c.items.slice().reverse().map(i=>`<div class="pr"><div><b>${esc(i.name)}</b><div class="m">${fdate(i.sdate)}${discount(i)?' · descuento '+money(discount(i)):''}${pending(i)?' · <b>sin entregar</b>':''}</div><button class="lnk" data-a="edit" data-id="${esc(i.id)}">Editar</button></div>
+      <div>${money(final(i))}<br><span class="tag ${saldo(i)?'t-w':'t-ok'}">${saldo(i)?'debe '+money(saldo(i)):'pagado'}</span></div></div>`).join('')}
+    ${pays.size?'<h2>Abonos</h2>'+[...pays.values()].sort((a,b)=>b.d.localeCompare(a.d)).map(p=>`<div class="pr"><div>${fdate(p.d)}</div><div><b>${money(p.a)}</b> <button class="lnk d" data-a="delpay" data-k="${k}" data-p="${esc(p.id)}">quitar</button></div></div>`).join(''):''}
+    <div class="act"><button data-a="wrec" data-k="${k}">💬 Enviar detalle de compras</button><button data-a="cedit" data-k="${k}">Editar cliente</button></div></div>`;
+  }
+  return `<div class="it"><div class="row"><div><h3>${esc(c.name)}</h3><div class="m">${esc(c.phone||'sin celular')} · ${plural(c.items.length,'producto','productos')}</div></div>
+  <span class="tag ${c.saldo?(c.since&&days(c.since)<-30?'t-r':'t-w'):'t-ok'}">${c.saldo?'Debe '+money(c.saldo):'Al día'}</span></div>
+  ${c.saldo?`<div class="m">Debe ${since(c.since)}</div>`:''}
+  <div class="act">${c.saldo?`<button class="p" data-a="ab" data-k="${k}">Abonar</button><button data-a="wcob" data-k="${k}">💬 Cobrar</button>`:''}<button data-a="more" data-k="${k}" aria-expanded="${open}">${open?'Ocultar':'Ver detalle'}</button></div>${det}</div>`;
+}
+
+function renderProducts(){
+  chips('#tp',[['stock','Disponibles'],['sold','Vendidos'],['pay','Por pagar'],['all','Todos']],fp,'fp');
+  const q=norm($('#qp').value);
+  const L=items.filter(i=>norm([i.name,i.camp,i.buyer].join(' ')).includes(q))
+    .filter(i=>fp==='stock'?!i.sold:fp==='sold'?i.sold:fp==='pay'?!i.paid:true);
+  const stock=groups(L.filter(i=>!i.sold)).map(stockCard);
+  const sold=L.filter(i=>i.sold).sort((a,b)=>(b.sdate||'').localeCompare(a.sdate||'')).map(soldCard);
+  $('#lp').innerHTML=stock.length||sold.length?stock.join('')+sold.join(''):'<div class="empty">No hay productos en esta lista.</div>';
+}
+const payTag=i=>i.paid?'<span class="tag t-ok">Pagado a O Boticário</span>':`<span class="tag ${i.due&&days(i.due)<0?'t-r':'t-w'}">Por pagar${i.due?': '+dueText(i.due):''}</span>`;
+const margin=i=>final(i)?' ('+Math.round(util(i)/final(i)*100)+'%)':'';
+function stockCard(G){
+  const i=G[0],id=esc(i.id);
+  return `<div class="it"><div class="row"><h3>${esc(i.name)}</h3><span class="tag t-ok">${plural(G.length,'disponible','disponibles')}</span></div>
+  <div class="m">Te cuesta ${money(i.cost)} · Vendes a ${money(i.price)} · <b>Ganas ${money(util(i))}${margin(i)}</b>${i.camp?' · Campaña '+esc(i.camp):''}</div>
+  <div style="margin-top:6px">${payTag(i)}</div>
+  <div class="act"><button class="p" data-a="sell" data-id="${id}">Vender</button><button data-a="edit" data-id="${id}">Editar</button>${!i.paid?`<button data-a="paid" data-id="${id}">Ya lo pagué</button>`:''}<button class="d" data-a="del" data-id="${id}">Eliminar 1</button></div></div>`;
+}
+function soldCard(i){
+  const id=esc(i.id),s=saldo(i);
+  return `<div class="it"><div class="row"><h3>${esc(i.name)}</h3><span class="tag ${s?'t-w':'t-ok'}">${s?'Debe '+money(s):'Pagado'}</span></div>
+  <div>Vendido a <b>${esc(i.buyer||'Sin nombre')}</b> · ${fdate(i.sdate)}${pending(i)?' · <b>sin entregar</b>':''}</div>
+  <div class="m">${discount(i)?`<s>${money(i.price)}</s> → `:''}${money(final(i))} · costo ${money(i.cost)} · <b>ganas ${money(util(i))}${margin(i)}</b></div>
+  <div style="margin-top:6px">${payTag(i)}</div>
+  <div class="act"><button data-a="edit" data-id="${id}">Editar</button>${!i.paid?`<button data-a="paid" data-id="${id}">Ya lo pagué</button>`:''}<button class="d" data-a="del" data-id="${id}">Eliminar</button></div></div>`;
+}
+
+function renderSummary(){
+  const months=[...new Set([today().slice(0,7),...items.filter(i=>i.sold&&i.sdate).map(i=>i.sdate.slice(0,7))])].sort().reverse();
+  const sel=$('#mes').value||months[0];
+  $('#mes').innerHTML=months.map(m=>`<option value="${m}">${new Date(m+'-01T00:00').toLocaleDateString('es-CO',{month:'long',year:'numeric'})}</option>`).join('')+'<option value="all">Todo el tiempo</option>';
+  $('#mes').value=sel;if(!$('#mes').value)$('#mes').value=months[0];
+  const m=$('#mes').value;
+  const V=items.filter(i=>i.sold&&(m==='all'||(i.sdate||'').startsWith(m)));
+  const cobrado=sum(items,i=>sum((i.abonos||[]).filter(a=>m==='all'||a.d.startsWith(m)),a=>a.a));
+  const S=items.filter(i=>!i.sold),table=r=>`<div class="it"><table>${r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table></div>`;
+  let h=table([['Productos vendidos',V.length],['Total vendido',money(sum(V,final))],['Descuentos que diste',money(sum(V,discount))],['Costo de lo vendido',money(sum(V,i=>i.cost||0))],['Utilidad',money(sum(V,util))],['Dinero recibido en abonos',money(cobrado)]]);
+  h+='<h2>Mercancía que tienes hoy</h2>'+table([['Unidades disponibles',S.length],['Plata invertida (costo)',money(sum(S,i=>i.cost||0))],['Si vendes todo recibes',money(sum(S,i=>i.price||0))]]);
+  const camps=[...new Set(items.map(i=>i.camp||''))].filter(Boolean).sort((a,b)=>b.split('/').reverse().join('').localeCompare(a.split('/').reverse().join('')));
+  if(camps.length)h+='<h2>Por campaña</h2>'+camps.map(c=>{const L=items.filter(i=>i.camp===c),v=L.filter(i=>i.sold);
+    return `<div class="it"><h3>Campaña ${esc(c)}</h3><div class="m">${plural(L.length,'producto','productos')} · vendidos ${v.length}<br>Costo ${money(sum(L,i=>i.cost||0))} · por pagar ${money(sum(L.filter(i=>!i.paid),i=>i.cost||0))}<br><b>Utilidad de lo vendido ${money(sum(v,util))}</b></div></div>`}).join('');
+  $('#res').innerHTML=h;
+  if(document.activeElement!==$('#yo'))$('#yo').value=cfg.nombre||'';
+}
+
+/* ---------- Avisos ---------- */
+let tt;
+function toast(msg,undo){
+  clearTimeout(tt);$('#tmsg').textContent=msg;$('#tbtn').hidden=!undo;
+  $('#tbtn').onclick=()=>{undo();$('#toast').hidden=true};
+  $('#toast').hidden=false;tt=setTimeout(()=>$('#toast').hidden=true,undo?8000:3000);
+}
+
+/* ---------- Nueva venta ---------- */
+function openSale(preId){
+  lines=[];
+  ['#vb','#vp','#vab','#vcamp','#vdue'].forEach(s=>$(s).value='');
+  $('#vd').value=today();$('#vent').checked=true;
+  if(preId)addStock(preId);
+  drawLines();$('#dv').showModal();
+}
+function addStock(id){const i=items.find(x=>x.id===id);if(i)lines.push({id,name:i.name,price:i.price||0,cost:i.cost||0,descv:0,desct:'%'})}
+function drawLines(){
+  $('#vlines').innerHTML=lines.map((l,n)=>`<div class="line" data-n="${n}">
+    <div class="row">${l.id?`<b>${esc(l.name)}</b>`:`<input data-l="name" list="plist" placeholder="Nombre del producto" aria-label="Nombre del producto" value="${esc(l.name)}">`}<button type="button" class="d" data-rm="${n}" aria-label="Quitar">✕</button></div>
+    <div class="g2">${l.id?'':`<div><label>Te cuesta</label><input data-l="cost" class="money" inputmode="numeric" value="${fmt(l.cost)}"></div>`}
+    <div><label>Precio</label><input data-l="price" class="money" inputmode="numeric" value="${fmt(l.price)}"></div>
+    <div><label>Descuento</label><div class="desc"><input data-l="descv" inputmode="numeric" placeholder="0" value="${dfmt(l.descv,l.desct)}"><select data-l="desct" aria-label="Tipo de descuento"><option ${l.desct=='%'?'selected':''}>%</option><option ${l.desct=='$'?'selected':''}>$</option></select></div></div></div>
+    <div class="m" data-f></div></div>`).join('');
+  const used=new Set(lines.map(l=>l.id));
+  const G=groups(items.filter(i=>!i.sold&&!used.has(i.id)));
+  $('#vpick').innerHTML=`<option value="">${G.length?'Elegir producto…':'No tienes más productos disponibles'}</option>`+G.map(g=>`<option value="${esc(g[0].id)}">${esc(g[0].name)} — ${money(g[0].price)} (${g.length})</option>`).join('');
+  $('#venc').hidden=!lines.some(l=>!l.id);
+  totals();
+}
+function totals(){
+  lines.forEach((l,n)=>{const el=$(`#vlines [data-n="${n}"] [data-f]`);if(el)el.innerHTML=`Precio final <b>${money(final(l))}</b>${l.cost?' · '+gain(l):''}`});
+  const t=sum(lines,final),a=num($('#vab').value);
+  $('#vtot').innerHTML=lines.length?`Total: ${money(t)}<div class="m">${a<t?'Queda debiendo '+money(t-a):a===t?'Queda pagado':'El pago es mayor que el total'}</div>`:'';
+}
+$('#vlines').addEventListener('input',e=>{
+  const k=e.target.dataset.l;if(!k)return;const l=lines[e.target.closest('[data-n]').dataset.n];
+  const box=e.target.closest('[data-n]');
+  if(k==='descv'||k==='desct'){l.desct=box.querySelector('[data-l=desct]').value;l.descv=dval(box.querySelector('[data-l=descv]').value,l.desct)}
+  else l[k]=k==='name'?e.target.value:num(e.target.value);
+  if(k==='name'){const p=[...items].reverse().find(i=>norm(i.name)===norm(l.name));if(p&&!l.price&&!l.cost){l.price=p.price||0;l.cost=p.cost||0;box.querySelector('[data-l=price]').value=fmt(l.price);box.querySelector('[data-l=cost]').value=fmt(l.cost)}}
+  totals();
+});
+$('#vpick').onchange=e=>{if(e.target.value){addStock(e.target.value);drawLines()}};
+$('#vnew').onclick=()=>{lines.push({id:null,name:'',price:0,cost:0,descv:0,desct:'%'});$('#vent').checked=false;drawLines();[...document.querySelectorAll('#vlines [data-l=name]')].pop().focus()};
+$('#vall').onclick=()=>{$('#vab').value=fmt(sum(lines,final));totals()};
+$('#vab').addEventListener('input',totals);
+$('#vb').onchange=()=>{const c=clients().find(c=>norm(c.name)===norm($('#vb').value));if(c&&!$('#vp').value)$('#vp').value=c.phone};
+$('#vsave').onclick=()=>{
+  const buyer=$('#vb').value.trim(),phone=$('#vp').value.trim(),sdate=$('#vd').value||today();
+  if(!buyer){$('#vb').focus();return alert('Escribe el nombre del cliente.')}
+  if(!lines.length)return alert('Agrega al menos un producto.');
+  if(lines.some(l=>!l.name.trim()||!l.price))return alert('Cada producto necesita nombre y precio.');
+  let rest=num($('#vab').value);
+  if(rest>sum(lines,final))return alert('Lo que te pagó es más que el total de la venta.');
+  if(lines.some(l=>l.id&&!items.some(i=>i.id===l.id&&!i.sold)))return alert('Uno de los productos ya no está disponible. Vuelve a abrir la venta.');
+  if(lines.some(l=>!l.cost)&&!confirm('Hay un producto sin costo: la utilidad saldrá inflada. ¿Guardar así?'))return;
+  const g=uid(),ids=[],entregado=$('#vent').checked;
+  lines.forEach(l=>{
+    let i=l.id&&items.find(x=>x.id===l.id);
+    if(!i){i={id:uid(),name:l.name.trim(),camp:$('#vcamp').value.trim(),due:$('#vdue').value,cost:l.cost,price:l.price,paid:false,origen:'encargo'};items.push(i)}
+    Object.assign(i,{sold:true,buyer,phone,sdate,price:l.price,descv:l.descv,desct:l.desct,entregado,abonos:[]});
+    const a=Math.min(rest,final(i));if(a){i.abonos.push({a,d:sdate,g});rest-=a}
+    ids.push(i.id);
+  });
+  save();$('#dv').close();render();toast('Venta guardada ✔');
+  const c=clients().find(c=>c.items.some(i=>i.id===ids[0]));
+  openWA('recibo',c,c.items.filter(i=>ids.includes(i.id)));
+};
+
+/* ---------- Producto ---------- */
 function openForm(id){
   editId=id;const i=items.find(x=>x.id===id)||{};
-  $('#dpt').textContent=id?'Editar producto':'Nuevo producto';
-  $('#name').value=i.name||'';$('#camp').value=i.camp||'';$('#due').value=i.due||'';
-  $('#cost').value=i.cost??'';$('#price').value=i.price??'';$('#paid').checked=!!i.paid;
-  $('#sold').checked=!!i.sold;$('#buyer').value=i.buyer||'';$('#phone').value=i.phone||'';$('#sdate').value=i.sdate||'';
-  togSold();calcUtil();$('#dp').showModal();
+  $('#dpt').textContent=id?'Editar producto':'Agregar mercancía';
+  ['name','camp','due','buyer','phone','sdate'].forEach(k=>$('#'+k).value=i[k]||'');
+  $('#cost').value=fmt(i.cost);$('#price').value=fmt(i.price);$('#paid').checked=!!i.paid;
+  $('#descv').value=dfmt(i.descv,i.desct||'%');$('#desct').value=i.desct||'%';$('#ent').checked=i.entregado!==false;
+  $('#sf').hidden=!i.sold;$('#qtyw').hidden=!!id;$('#qty').value=1;
+  const same=id&&!i.sold?groups(items.filter(x=>!x.sold)).find(g=>g.some(x=>x.id===id)).length:1;
+  $('#allw').hidden=same<2;$('#all').checked=true;$('#alll').textContent=`Aplicar el cambio a las ${same} unidades iguales`;
+  calcUtil();$('#dp').showModal();
 }
-const togSold=()=>{$('#sf').style.display=$('#sold').checked?'block':'none';if($('#sold').checked&&!$('#sdate').value)$('#sdate').value=today()};
-const calcUtil=()=>{const c=+$('#cost').value,p=+$('#price').value;$('#util').textContent=(c||p)?'Utilidad: '+money(p-c):''};
-$('#sold').onchange=togSold;$('#cost').oninput=$('#price').oninput=calcUtil;
-$('#add').onclick=()=>openForm(null);
-$('#cx1').onclick=()=>$('#dp').close();$('#cx2').onclick=()=>$('#da').close();
+function calcUtil(){
+  const sold=!$('#sf').hidden;
+  const t={price:num($('#price').value),cost:num($('#cost').value),descv:sold?dval($('#descv').value,$('#desct').value):0,desct:$('#desct').value};
+  $('#util').innerHTML=t.price||t.cost?`${sold?'Precio final '+money(final(t))+'<br>':''}${util(t)<0?gain(t):'Ganas '+money(util(t))+margin(t)}`:'';
+}
+['#cost','#price','#descv','#desct'].forEach(s=>$(s).addEventListener('input',calcUtil));
+$('#name').addEventListener('change',()=>{const p=[...items].reverse().find(i=>norm(i.name)===norm($('#name').value));if(p&&!editId&&!$('#cost').value&&!$('#price').value){$('#cost').value=fmt(p.cost);$('#price').value=fmt(p.price);calcUtil()}});
 $('#save').onclick=()=>{
-  const name=$('#name').value.trim();if(!name){$('#name').focus();return}
-  const old=items.find(x=>x.id===editId)||{};
-  const o={id:old.id||String(Date.now()),name,camp:$('#camp').value.trim(),due:$('#due').value,cost:+$('#cost').value||0,price:+$('#price').value||0,paid:$('#paid').checked,sold:$('#sold').checked,buyer:$('#buyer').value.trim(),phone:$('#phone').value.trim(),sdate:$('#sdate').value,abonos:old.abonos||[]};
-  if(old.id)items[items.indexOf(old)]=o;else items.push(o);
-  save();$('#dp').close();render();
+  const name=$('#name').value.trim();if(!name){$('#name').focus();return alert('Escribe el nombre del producto.')}
+  const base={name,camp:$('#camp').value.trim(),due:$('#due').value,cost:num($('#cost').value),price:num($('#price').value),paid:$('#paid').checked};
+  if(!editId){
+    const n=Math.min(100,Math.max(1,Math.round(+$('#qty').value)||1));
+    for(let k=0;k<n;k++)items.push({id:uid(),...base,sold:false,buyer:'',phone:'',sdate:'',abonos:[],origen:'stock'});
+    fp='stock';
+  }else{
+    const old=items.find(x=>x.id===editId);if(!old)return $('#dp').close();
+    let targets=[old];
+    if(old.sold){
+      Object.assign(base,{buyer:$('#buyer').value.trim(),phone:$('#phone').value.trim(),sdate:$('#sdate').value,descv:dval($('#descv').value,$('#desct').value),desct:$('#desct').value,entregado:$('#ent').checked});
+      if(final(base)<abonado(old))return alert('Ya te abonó '+money(abonado(old))+'. El precio final no puede ser menor. Si vas a devolver dinero, primero quita el abono.');
+    }else if(!$('#allw').hidden&&$('#all').checked)targets=groups(items.filter(x=>!x.sold)).find(g=>g.some(x=>x.id===editId));
+    targets.forEach(t=>Object.assign(t,base));
+  }
+  save();$('#dp').close();render();toast('Guardado ✔');
 };
+$('#unsell').onclick=()=>{
+  const i=items.find(x=>x.id===editId);if(!i)return;
+  if(!confirm('¿Anular la venta? El producto vuelve a estar disponible.'+(abonado(i)?' Se borran los abonos ('+money(abonado(i))+'): si le devuelves el dinero, tenlo en cuenta.':'')))return;
+  Object.assign(i,{sold:false,buyer:'',phone:'',sdate:'',abonos:[],descv:0,entregado:true});
+  save();$('#dp').close();render();toast('Venta anulada');
+};
+
+/* ---------- Abonos y cliente ---------- */
+function openAbono(k){
+  const c=client(k);if(!c)return;abKey=k;
+  $('#dai').innerHTML=`<b>${esc(c.name)}</b> debe <b>${money(c.saldo)}</b>`;
+  $('#aval').value='';$('#adate').value=today();$('#da').showModal();
+}
 $('#asave').onclick=()=>{
-  const a=+$('#aval').value;if(!a||a<=0){$('#aval').focus();return}
-  const i=items.find(x=>x.id===abId);i.abonos=i.abonos||[];i.abonos.push({a,d:$('#adate').value||today()});
-  save();$('#da').close();render();
+  const c=client(abKey),v=num($('#aval').value);if(!c)return $('#da').close();
+  if(!v){$('#aval').focus();return}
+  if(v>c.saldo)return alert('Ese abono es mayor que la deuda ('+money(c.saldo)+').');
+  let rest=v;const g=uid(),d=$('#adate').value||today();
+  c.items.forEach(i=>{const a=Math.min(rest,saldo(i));if(a>0){i.abonos=[...(i.abonos||[]),{a,d,g}];rest-=a}});
+  save();$('#da').close();render();toast('Abono guardado ✔');
+  openWA('gracias',client(abKey),null,v);
 };
+$('#csave').onclick=()=>{
+  const c=client(cliKey),n=$('#cn').value.trim(),p=$('#cp').value.trim();if(!c||!n)return $('#cn').focus();
+  c.items.forEach(i=>{i.buyer=n;i.phone=p});openC.clear();save();$('#dc').close();render();toast('Guardado ✔');
+};
+
+/* ---------- WhatsApp ---------- */
+const first=n=>{const w=String(n||'').trim().split(/\s+/);return /^(don|doña|dona|sr|sra|señor|señora|seño|profe)\.?$/i.test(w[0])?w.slice(0,2).join(' '):w[0]};
+function detail(L,showDue){
+  return L.map(i=>`🛍️ ${i.name}: ${discount(i)?`~${money(i.price)}~ ${money(final(i))} (¡con descuento!)`:money(final(i))}${showDue&&abonado(i)&&saldo(i)?` · faltan ${money(saldo(i))}`:''}`).join('\n');
+}
+function message(type,c,L,v,n){
+  const name=c.name==='Sin nombre'?'':', '+first(c.name),sign=cfg.nombre?'\n'+cfg.nombre:'';
+  const pick=a=>a[n%a.length];
+  if(type==='cobro'){
+    const D=c.items.filter(i=>saldo(i)>0),ab=sum(D,abonado);
+    const resumen=`${detail(D,true)}\n\nTotal: ${money(sum(D,final))}${ab?'\nYa abonaste: '+money(ab):''}\n*Pendiente: ${money(sum(D,saldo))}*`;
+    return pick([
+      `¡Hola${name}! 😊 ¿Cómo vas?\nTe comparto tu cuentica para que la tengas a la mano:\n\n${resumen}\n\nCuando puedas me cuentas cómo te queda más fácil. ¡Mil gracias! 💚${sign}`,
+      `¡Holaaa${name}! 🌷 Espero que estés muy bien.\nPaso a recordarte con cariño lo que tenemos pendiente:\n\n${resumen}\n\nPuede ser todo o un abonito, como se te facilite. ¡Gracias por tu apoyo! ✨${sign}`,
+      `¡Hola${name}! 👋 ¿Qué tal todo? Ojalá estés disfrutando tus productos.\nTe dejo el detalle de lo que falta:\n\n${resumen}\n\nMe avisas cuándo te queda bien y lo cuadramos 🤗${sign}`]);
+  }
+  if(type==='gracias'){
+    const s=c.saldo?`Te queda pendiente: *${money(c.saldo)}*`:'¡Quedaste completamente al día! 🎉';
+    return pick([`¡Hola${name}! Recibí tu abono de ${money(v)}. ¡Muchas gracias! 💚\n${s}${sign}`,`¡Gracias${name}! 🙌 Ya anoté tu abono de ${money(v)}.\n${s}\nQue tengas un lindo día 🌷${sign}`]);
+  }
+  if(type==='entrega'){
+    const P=c.items.filter(pending),s=sum(P,saldo);
+    const body=`${P.map(i=>'🎁 '+i.name).join('\n')}${s?`\n\nSaldo de este pedido: *${money(s)}*`:''}`;
+    return pick([`¡Hola${name}! 🥳 ¡Ya llegó tu pedido!\n\n${body}\n\n¿Cuándo te lo puedo entregar?${sign}`,`¡Buenas noticias${name}! ✨ Ya tengo tus cositas:\n\n${body}\n\nDime qué día y a qué hora te queda bien 🤗${sign}`]);
+  }
+  const t=sum(L,final),ab=sum(L,abonado),s=sum(L,saldo),ahorro=sum(L,discount);
+  const body=`${detail(L)}\n\n*Total: ${money(t)}*${ahorro?`\nAhorraste ${money(ahorro)} 🤑`:''}${ab&&s?`\nAbonaste: ${money(ab)}\nPendiente: ${money(s)}`:''}${!s?'\nPagado completo ✅':''}${!ab&&s?'\nPendiente de pago':''}`;
+  return pick([`¡Hola${name}! 💚 Muchas gracias por tu compra. Este es el detalle:\n\n${body}\n\n¡Que lo disfrutes muchísimo! ✨${sign}`,`¡Hola${name}! 🌷 Te cuento cómo quedó tu pedido:\n\n${body}\n\nGracias por confiar en mí, cualquier cosita me escribes 🤗${sign}`]);
+}
+function openWA(type,c,L,v){
+  if(!c)return;wa={type,c,L,v,n:0};
+  $('#dwt').textContent='Mensaje para '+c.name;
+  $('#wtxt').value=message(type,c,L,v,0);$('#dw').showModal();
+}
+$('#wother').onclick=()=>{wa.n++;$('#wtxt').value=message(wa.type,wa.c,wa.L,wa.v,wa.n)};
+$('#wsend').onclick=()=>{
+  let p=String(wa.c.phone||'').replace(/\D/g,'');if(p.length===10)p='57'+p;
+  window.open('https://api.whatsapp.com/send?'+(p?'phone='+p+'&':'')+'text='+encodeURIComponent($('#wtxt').value),'_blank','noopener');
+};
+$('#wcopy').onclick=()=>{const t=$('#wtxt');(navigator.clipboard?.writeText(t.value)||Promise.reject()).then(()=>$('#wcopy').textContent='¡Copiado!').catch(()=>t.select());setTimeout(()=>$('#wcopy').textContent='Copiar',2000)};
+
+/* ---------- Botones ---------- */
+document.addEventListener('input',e=>{if(e.target.matches('.money')){const v=fmt(num(e.target.value));e.target.value=v}},true);
 document.addEventListener('click',e=>{
-  const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;render();return}
-  const b=e.target.closest('[data-a]');if(!b)return;
-  const id=b.dataset.id,i=items.find(x=>x.id===id),a=b.dataset.a;
-  if(a=='edit')openForm(id);
-  if(a=='paid'){i.paid=true;save();render()}
-  if(a=='del'&&confirm('¿Eliminar "'+i.name+'"? No se puede deshacer.')){items=items.filter(x=>x.id!==id);save();render()}
-  if(a=='ab'){abId=id;$('#dai').textContent=i.name+' — saldo '+money(saldo(i));$('#aval').value=saldo(i);$('#adate').value=today();$('#da').showModal()}
+  if(e.target.closest('[data-close]'))return e.target.closest('dialog').close();
+  const rm=e.target.closest('[data-rm]');if(rm){lines.splice(+rm.dataset.rm,1);return drawLines()}
+  const t=e.target.closest('[data-v],[data-fc],[data-fp],[data-go],[data-a]');if(!t||!loaded)return;
+  const d=t.dataset;
+  if(d.v){view=d.v;scrollTo(0,0);return render()}
+  if(d.fc){fc=d.fc;return render()}
+  if(d.fp){fp=d.fp;return render()}
+  if(d.go){if(d.go==='cob'){view='clientes';fc='deben'}else if(d.go==='res')view='resumen';else{view='productos';fp=d.go}scrollTo(0,0);return render()}
+  const i=items.find(x=>x.id===d.id),k=d.k,a=d.a;
+  if(a==='edit')openForm(d.id);
+  if(a==='sell')openSale(d.id);
+  if(a==='paid'&&i){i.paid=true;save();render();toast('Marcado como pagado',()=>{const x=items.find(y=>y.id===i.id);if(x){x.paid=false;save();render()}})}
+  if(a==='paygroup'){const [due,camp]=JSON.parse(k),L=items.filter(x=>!x.paid&&x.due===due&&(x.camp||'')===camp),ids=L.map(x=>x.id);
+    if(!confirm(`¿Ya pagaste ${money(sum(L,x=>x.cost||0))} a O Boticário?`))return;
+    L.forEach(x=>x.paid=true);save();render();toast('Pago registrado',()=>{items.filter(x=>ids.includes(x.id)).forEach(x=>x.paid=false);save();render()})}
+  if(a==='del'&&i&&confirm('¿Eliminar "'+i.name+'"?'+(abonado(i)?' También se borran sus abonos.':''))){items=items.filter(x=>x.id!==i.id);save();render();toast('Producto eliminado',()=>{items.push(i);save();render()})}
+  if(a==='more'){openC.has(k)?openC.delete(k):openC.add(k);render()}
+  if(a==='ab')openAbono(k);
+  if(a==='cedit'){const c=client(k);cliKey=k;$('#cn').value=c.name==='Sin nombre'?'':c.name;$('#cp').value=c.phone;$('#dc').showModal()}
+  if(a==='wcob')openWA('cobro',client(k));
+  if(a==='wrec'){const c=client(k);openWA('recibo',c,c.items)}
+  if(a==='went')openWA('entrega',client(k));
+  if(a==='deliver'){const c=client(k),L=c.items.filter(pending),ids=L.map(x=>x.id);L.forEach(x=>x.entregado=true);save();render();toast('Entrega registrada',()=>{items.filter(x=>ids.includes(x.id)).forEach(x=>x.entregado=false);save();render()})}
+  if(a==='delpay'){const c=client(k);if(!confirm('¿Quitar este abono? La deuda vuelve a subir.'))return;
+    c.items.forEach(x=>x.abonos=(x.abonos||[]).filter((p,n)=>(p.g||x.id+':'+n)!==d.p));save();render()}
 });
+$('#fab').onclick=()=>view==='productos'?openForm(null):openSale();
+$('#qc').oninput=$('#qp').oninput=$('#mes').onchange=render;
+$('#yo').onchange=e=>{cfg.nombre=e.target.value.trim();save();render();toast('Guardado ✔')};
+
+/* ---------- Copia de seguridad ---------- */
 $('#exp').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='inventario-oboticario-'+today()+'.json';a.click()};
 $('#imp').onclick=()=>$('#file').click();
-$('#file').onchange=e=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;if(confirm('Esto reemplaza lo que hay ahora. ¿Continuar?')){items=d;save();render()}}catch(x){alert('El archivo no es una copia válida.')}};r.readAsText(e.target.files[0])};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d)||!d.every(x=>x&&x.id&&typeof x.name==='string'))throw 0;if(confirm(`Esto reemplaza tus ${items.length} productos por los ${d.length} de la copia. ¿Continuar?`)){items=d;save();render()}}catch(x){alert('El archivo no es una copia válida.')}};r.readAsText(f);e.target.value=''};
+
+/* ---------- Sesión ---------- */
 render();
 const ae=e=>{const c=e.code||'';return c.includes('email-already')?'Ese correo ya tiene cuenta. Usa "Entrar".':c.includes('weak')?'La contraseña debe tener mínimo 6 caracteres.':c.includes('invalid-email')?'El correo no es válido.':c.includes('network')?'Sin conexión a internet.':'Correo o contraseña incorrectos.'};
 const cred=()=>[$('#lemail').value.trim(),$('#lpass').value];
@@ -212,9 +586,18 @@ $('#out').onclick=()=>signOut(auth);
 $('#dl').addEventListener('cancel',e=>e.preventDefault());
 onAuthStateChanged(auth,u=>{
   if(unsub){unsub();unsub=null}
-  if(!u){ref=null;items=[];render();$('#lerr').textContent='';if(!$('#dl').open)$('#dl').showModal();return}
-  $('#dl').close();ref=doc(fdb,'users',u.uid);
-  unsub=onSnapshot(ref,s=>{items=s.exists()?(s.data().items||[]):[];render()},()=>alert('No se pudieron leer los datos. Revisa las reglas de Firestore.'));
+  loaded=false;items=[];cfg={};openC.clear();
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  if(!u){ref=null;render();$('#loading').hidden=true;$('#lerr').textContent='';$('#lpass').value='';$('#dl').showModal();return}
+  ref=doc(fdb,'users',u.uid);render();
+  unsub=onSnapshot(ref,{includeMetadataChanges:true},s=>{
+    // No permitir guardar hasta saber qué hay en la nube (evita sobrescribir con una lista vacía)
+    if(!s.exists()&&s.metadata.fromCache){$('#loading').textContent='Cargando tus datos… revisa que tengas internet.';return}
+    const data=s.exists()?s.data():{},fresh=!loaded;
+    const changed=fresh||JSON.stringify([data.items||[],data.cfg||{}])!==JSON.stringify([items,cfg]);
+    items=data.items||[];cfg=data.cfg||{};loaded=true;
+    if(changed)render();
+  },()=>alert('No se pudieron leer los datos. Revisa las reglas de Firestore.'));
 });
 </script>
 </body>
