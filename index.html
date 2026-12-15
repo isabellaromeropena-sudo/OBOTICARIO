@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi inventario O Boticário</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Inventario">
+<meta name="theme-color" content="#1f6b4a">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6f1;--card:#fff;--ink:#1d2b24;--mut:#5d6c63;--line:#dde5de;--g:#1f6b4a;--gt:#fff;--warn:#b4232f;--warnbg:#fdecee;--amb:#8a5a00;--ambbg:#fff3d6;--ok:#1f6b4a;--okbg:#e2f3ea;
@@ -124,6 +129,7 @@ td{padding:7px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;font
   <div class="tot" id="vtot"></div>
   <label for="vab">¿Cuánto te pagó hoy?</label>
   <div class="g2"><input id="vab" class="money" inputmode="numeric" placeholder="0"><button type="button" id="vall">Pagó todo</button></div>
+  <div id="vpromw" hidden><label for="vprom">¿Cuándo te va a pagar el resto? (opcional)</label><input id="vprom" type="date"></div>
   <div class="act"><button class="p" id="vsave">Guardar venta</button><button type="button" data-close>Cancelar</button></div>
 </form></dialog>
 
@@ -152,6 +158,7 @@ td{padding:7px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;font
   </fieldset>
   <div class="tot" id="util"></div>
   <div class="act"><button class="p" id="save">Guardar</button><button type="button" data-close>Cancelar</button></div>
+  <button type="button" class="lnk d" id="pdel" style="margin-top:14px">Eliminar producto</button>
 </form></dialog>
 
 <!-- Abono -->
@@ -162,6 +169,16 @@ td{padding:7px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;font
   <div><label for="adate">Fecha</label><input id="adate" type="date"></div></div>
   <div class="m" style="margin-top:8px">Se descuenta primero de lo más antiguo.</div>
   <div class="act"><button class="p" id="asave">Guardar abono</button><button type="button" data-close>Cancelar</button></div>
+</form></dialog>
+
+<!-- Fecha prometida de pago -->
+<dialog id="dq"><form onsubmit="return false">
+  <h2>¿Cuándo quedó de pagar?</h2>
+  <div id="dqi"></div>
+  <div class="tabs" id="dqq" style="flex-wrap:wrap"></div>
+  <label for="qd">Fecha</label><input id="qd" type="date">
+  <div class="act"><button class="p" id="qsave">Guardar</button><button id="qalarm">Guardar y poner alarma 🔔</button><button type="button" data-close>Cancelar</button></div>
+  <button type="button" class="lnk d" id="qdel" style="margin-top:14px">Quitar la fecha</button>
 </form></dialog>
 
 <!-- Datos del cliente -->
@@ -220,6 +237,10 @@ const digits=s=>String(s||'').replace(/\D/g,'').slice(-10);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const plural=(n,a,b)=>n+' '+(n===1?a:b);
 function dueText(d){const n=days(d);return n<0?'vencido hace '+plural(-n,'día','días'):n==0?'vence HOY':n==1?'vence mañana':'vence en '+n+' días'}
+const fshort=d=>new Date(d+'T00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short'});
+const flong=d=>new Date(d+'T00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long'});
+const plusDays=n=>{const d=new Date(today()+'T12:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+function promText(d){const n=days(d);return n<0?`quedó de pagar el ${fshort(d)} (hace ${plural(-n,'día','días')})`:n==0?'quedó de pagar HOY':n==1?'quedó de pagar mañana':'quedó de pagar el '+fshort(d)}
 const since=d=>{if(!d)return 'sin fecha';const n=-days(d);return n<=0?'desde hoy':n==1?'desde ayer':'hace '+n+' días'};
 
 /* ---------- Cálculos (los productos viejos no tienen descuento: queda en 0) ---------- */
@@ -243,6 +264,8 @@ function clients(){
     c.items.sort((a,b)=>(a.sdate||'').localeCompare(b.sdate||''));
     c.saldo=sum(c.items,saldo);
     const d=c.items.filter(i=>saldo(i)>0);c.since=d.length?d[0].sdate||'':null;
+    // Fecha prometida: solo cuenta mientras haya deuda, así se borra sola cuando termina de pagar
+    c.prom=d.map(i=>i.prom).filter(Boolean).sort().pop()||'';
     return c});
 }
 const byDebt=(a,b)=>(a.since||'9').localeCompare(b.since||'9');
@@ -283,12 +306,18 @@ function renderHome(C){
   const pay=new Map();
   items.filter(i=>!i.paid&&i.due&&days(i.due)<=10).sort((a,b)=>a.due.localeCompare(b.due)).forEach(i=>{const k=JSON.stringify([i.due,i.camp||'']);if(!pay.has(k))pay.set(k,[]);pay.get(k).push(i)});
   if(pay.size){h+='<h2>Pagos a O Boticário</h2>';pay.forEach((L,k)=>{const i=L[0];h+=`<div class="al ${days(i.due)<0?'late':'pay'}"><div><b>${i.camp?'Campaña '+esc(i.camp):'Sin campaña'}: ${money(sum(L,x=>x.cost||0))}</b><small>${plural(L.length,'producto','productos')} · ${dueText(i.due)}</small></div><button data-a="paygroup" data-k="${esc(k)}">Ya pagué</button></div>`})}
-  const deb=C.filter(c=>c.saldo>0).sort(byDebt);
-  if(deb.length){h+='<h2>Por cobrar (primero lo más antiguo)</h2>'+deb.slice(0,5).map(c=>`<div class="al cob"><div><b>${esc(c.name)}: ${money(c.saldo)}</b><small>Debe ${since(c.since)}</small></div><button data-a="wcob" data-k="${esc(c.key)}">💬 Recordar</button></div>`).join('');
-    if(deb.length>5)h+=`<button class="lnk" data-go="cob">Ver los ${deb.length} que te deben</button>`}
+  const debAll=C.filter(c=>c.saldo>0);
+  // Los que quedaron de pagar hoy o ya se les pasó la fecha
+  const toca=debAll.filter(c=>c.prom&&days(c.prom)<=0).sort((a,b)=>a.prom.localeCompare(b.prom));
+  if(toca.length){h+='<h2>Hoy toca cobrar</h2>'+toca.map(c=>{const n=days(c.prom),k=esc(c.key);
+    return `<div class="al ${n<0?'late':'pay'}"><div><b>${n<0?`${esc(c.name)} no ha pagado`:`Hoy toca cobrarle a ${esc(c.name)}`}: ${money(c.saldo)}</b><small>${n<0?promText(c.prom):'Quedó de pagar hoy'}</small></div>
+    <div class="act" style="margin:0"><button data-a="wcob" data-k="${k}">💬 Cobrar</button><button data-a="ab" data-k="${k}">Abonar</button><button data-a="prom" data-k="${k}" aria-label="Cambiar fecha">📅</button></div></div>`}).join('')}
+  const deb=debAll.filter(c=>!toca.includes(c)).sort(byDebt);
+  if(deb.length){h+='<h2>Por cobrar (primero lo más antiguo)</h2>'+deb.slice(0,5).map(c=>`<div class="al cob"><div><b>${esc(c.name)}: ${money(c.saldo)}</b><small>Debe ${since(c.since)}${c.prom?' · '+promText(c.prom):''}</small></div><button data-a="wcob" data-k="${esc(c.key)}">💬 Recordar</button></div>`).join('');
+    if(debAll.length>5)h+=`<button class="lnk" data-go="cob">Ver los ${debAll.length} que te deben</button>`}
   const ent=C.map(c=>({c,L:c.items.filter(pending)})).filter(x=>x.L.length);
   if(ent.length)h+='<h2>Por entregar</h2>'+ent.map(({c,L})=>`<div class="it"><b>${esc(c.name)}</b><div class="m">${L.map(i=>esc(i.name)).join(', ')}</div><div class="act"><button data-a="went" data-k="${esc(c.key)}">💬 Avisar</button><button data-a="deliver" data-k="${esc(c.key)}">Ya entregué</button></div></div>`).join('');
-  if(!pay.size&&!deb.length&&!ent.length)h+='<div class="empty">Todo al día. ¡Muy bien! 🎉</div>';
+  if(!pay.size&&!debAll.length&&!ent.length)h+='<div class="empty">Todo al día. ¡Muy bien! 🎉</div>';
   $('#v-inicio').innerHTML=h;
 }
 
@@ -315,7 +344,8 @@ function clientCard(c){
   return `<div class="it"><div class="row"><div><h3>${esc(c.name)}</h3><div class="m">${esc(c.phone||'sin celular')} · ${plural(c.items.length,'producto','productos')}</div></div>
   <span class="tag ${c.saldo?(c.since&&days(c.since)<-30?'t-r':'t-w'):'t-ok'}">${c.saldo?'Debe '+money(c.saldo):'Al día'}</span></div>
   ${c.saldo?`<div class="m">Debe ${since(c.since)}</div>`:''}
-  <div class="act">${c.saldo?`<button class="p" data-a="ab" data-k="${k}">Abonar</button><button data-a="wcob" data-k="${k}">💬 Cobrar</button>`:''}<button data-a="more" data-k="${k}" aria-expanded="${open}">${open?'Ocultar':'Ver detalle'}</button></div>${det}</div>`;
+  ${c.saldo&&c.prom?`<div style="margin-top:4px"><span class="tag ${days(c.prom)<0?'t-r':'t-w'}">📅 ${promText(c.prom)}</span>${days(c.prom)>0?` <button class="lnk" data-a="alarm" data-k="${k}">🔔 Poner alarma</button>`:''}</div>`:''}
+  <div class="act">${c.saldo?`<button class="p" data-a="ab" data-k="${k}">Abonar</button><button data-a="wcob" data-k="${k}">💬 Cobrar</button><button data-a="prom" data-k="${k}">📅 ${c.prom?'Cambiar fecha':'Quedó de pagar'}</button>`:''}<button data-a="more" data-k="${k}" aria-expanded="${open}">${open?'Ocultar':'Ver detalle'}</button></div>${det}</div>`;
 }
 
 function renderProducts(){
@@ -334,7 +364,7 @@ function stockCard(G){
   return `<div class="it"><div class="row"><h3>${esc(i.name)}</h3><span class="tag t-ok">${plural(G.length,'disponible','disponibles')}</span></div>
   <div class="m">Te cuesta ${money(i.cost)} · Vendes a ${money(i.price)} · <b>Ganas ${money(util(i))}${margin(i)}</b>${i.camp?' · Campaña '+esc(i.camp):''}</div>
   <div style="margin-top:6px">${payTag(i)}</div>
-  <div class="act"><button class="p" data-a="sell" data-id="${id}">Vender</button><button data-a="edit" data-id="${id}">Editar</button>${!i.paid?`<button data-a="paid" data-id="${id}">Ya lo pagué</button>`:''}<button class="d" data-a="del" data-id="${id}">Eliminar 1</button></div></div>`;
+  <div class="act"><button class="p" data-a="sell" data-id="${id}">Vender</button><button data-a="edit" data-id="${id}">Editar</button>${!i.paid?`<button data-a="paid" data-id="${id}">Ya lo pagué</button>`:''}</div></div>`;
 }
 function soldCard(i){
   const id=esc(i.id),s=saldo(i);
@@ -342,7 +372,7 @@ function soldCard(i){
   <div>Vendido a <b>${esc(i.buyer||'Sin nombre')}</b> · ${fdate(i.sdate)}${pending(i)?' · <b>sin entregar</b>':''}</div>
   <div class="m">${discount(i)?`<s>${money(i.price)}</s> → `:''}${money(final(i))} · costo ${money(i.cost)} · <b>ganas ${money(util(i))}${margin(i)}</b></div>
   <div style="margin-top:6px">${payTag(i)}</div>
-  <div class="act"><button data-a="edit" data-id="${id}">Editar</button>${!i.paid?`<button data-a="paid" data-id="${id}">Ya lo pagué</button>`:''}<button class="d" data-a="del" data-id="${id}">Eliminar</button></div></div>`;
+  <div class="act"><button data-a="edit" data-id="${id}">Editar</button>${!i.paid?`<button data-a="paid" data-id="${id}">Ya lo pagué</button>`:''}</div></div>`;
 }
 
 function renderSummary(){
@@ -374,7 +404,7 @@ function toast(msg,undo){
 /* ---------- Nueva venta ---------- */
 function openSale(preId){
   lines=[];
-  ['#vb','#vp','#vab','#vcamp','#vdue'].forEach(s=>$(s).value='');
+  ['#vb','#vp','#vab','#vcamp','#vdue','#vprom'].forEach(s=>$(s).value='');
   $('#vd').value=today();$('#vent').checked=true;
   if(preId)addStock(preId);
   drawLines();$('#dv').showModal();
@@ -396,6 +426,7 @@ function drawLines(){
 function totals(){
   lines.forEach((l,n)=>{const el=$(`#vlines [data-n="${n}"] [data-f]`);if(el)el.innerHTML=`Precio final <b>${money(final(l))}</b>${l.cost?' · '+gain(l):''}`});
   const t=sum(lines,final),a=num($('#vab').value);
+  $('#vpromw').hidden=!lines.length||a>=t;
   $('#vtot').innerHTML=lines.length?`Total: ${money(t)}<div class="m">${a<t?'Queda debiendo '+money(t-a):a===t?'Queda pagado':'El pago es mayor que el total'}</div>`:'';
 }
 $('#vlines').addEventListener('input',e=>{
@@ -424,12 +455,14 @@ $('#vsave').onclick=()=>{
   lines.forEach(l=>{
     let i=l.id&&items.find(x=>x.id===l.id);
     if(!i){i={id:uid(),name:l.name.trim(),camp:$('#vcamp').value.trim(),due:$('#vdue').value,cost:l.cost,price:l.price,paid:false,origen:'encargo'};items.push(i)}
-    Object.assign(i,{sold:true,buyer,phone,sdate,price:l.price,descv:l.descv,desct:l.desct,entregado,abonos:[]});
+    Object.assign(i,{sold:true,buyer,phone,sdate,price:l.price,descv:l.descv,desct:l.desct,entregado,abonos:[],prom:''});
     const a=Math.min(rest,final(i));if(a){i.abonos.push({a,d:sdate,g});rest-=a}
     ids.push(i.id);
   });
+  let c=clients().find(c=>c.items.some(i=>i.id===ids[0]));
+  const prom=$('#vpromw').hidden?'':$('#vprom').value;
+  if(prom&&c){c.items.filter(i=>saldo(i)>0).forEach(i=>i.prom=prom);c=clients().find(x=>x.key===c.key)}
   save();$('#dv').close();render();toast('Venta guardada ✔');
-  const c=clients().find(c=>c.items.some(i=>i.id===ids[0]));
   openWA('recibo',c,c.items.filter(i=>ids.includes(i.id)));
 };
 
@@ -443,6 +476,7 @@ function openForm(id){
   $('#sf').hidden=!i.sold;$('#qtyw').hidden=!!id;$('#qty').value=1;
   const same=id&&!i.sold?groups(items.filter(x=>!x.sold)).find(g=>g.some(x=>x.id===id)).length:1;
   $('#allw').hidden=same<2;$('#all').checked=true;$('#alll').textContent=`Aplicar el cambio a las ${same} unidades iguales`;
+  $('#pdel').hidden=!id;$('#pdel').textContent=same>1?'Eliminar 1 unidad':'Eliminar producto';
   calcUtil();$('#dp').showModal();
 }
 function calcUtil(){
@@ -470,10 +504,14 @@ $('#save').onclick=()=>{
   }
   save();$('#dp').close();render();toast('Guardado ✔');
 };
+$('#pdel').onclick=()=>{
+  const i=items.find(x=>x.id===editId);if(!i||!confirm('¿Eliminar "'+i.name+'"?'+(abonado(i)?' También se borran sus abonos.':'')))return;
+  items=items.filter(x=>x.id!==i.id);save();$('#dp').close();render();toast('Producto eliminado',()=>{items.push(i);save();render()});
+};
 $('#unsell').onclick=()=>{
   const i=items.find(x=>x.id===editId);if(!i)return;
   if(!confirm('¿Anular la venta? El producto vuelve a estar disponible.'+(abonado(i)?' Se borran los abonos ('+money(abonado(i))+'): si le devuelves el dinero, tenlo en cuenta.':'')))return;
-  Object.assign(i,{sold:false,buyer:'',phone:'',sdate:'',abonos:[],descv:0,entregado:true});
+  Object.assign(i,{sold:false,buyer:'',phone:'',sdate:'',abonos:[],descv:0,entregado:true,prom:''});
   save();$('#dp').close();render();toast('Venta anulada');
 };
 
@@ -497,6 +535,44 @@ $('#csave').onclick=()=>{
   c.items.forEach(i=>{i.buyer=n;i.phone=p});openC.clear();save();$('#dc').close();render();toast('Guardado ✔');
 };
 
+/* ---------- Fecha prometida de pago ---------- */
+let promKey=null;
+const QUICK=[[1,'Mañana'],[8,'En 8 días'],[15,'En 15 días'],[30,'En un mes']];
+function openProm(k){
+  const c=client(k);if(!c)return;promKey=k;
+  $('#dqi').innerHTML=`<b>${esc(c.name)}</b> debe <b>${money(c.saldo)}</b>`;
+  $('#qd').value=c.prom||'';$('#qd').min=today();$('#qdel').hidden=!c.prom;drawQuick();$('#dq').showModal();
+}
+function drawQuick(){$('#dqq').innerHTML=QUICK.map(([n,t])=>`<button type="button" data-qn="${n}" class="${$('#qd').value===plusDays(n)?'on':''}">${t}</button>`).join('')}
+$('#dqq').addEventListener('click',e=>{const b=e.target.closest('[data-qn]');if(b){$('#qd').value=plusDays(+b.dataset.qn);drawQuick()}});
+$('#qd').addEventListener('input',drawQuick);
+function setProm(withAlarm){
+  const c=client(promKey),v=$('#qd').value;if(!c)return $('#dq').close();
+  if(!v){$('#qd').focus();return alert('Elige la fecha.')}
+  c.items.filter(i=>saldo(i)>0).forEach(i=>i.prom=v);
+  save();$('#dq').close();render();toast('Listo: '+c.name+' '+promText(v));
+  if(withAlarm)alarm(client(promKey));
+}
+$('#qsave').onclick=()=>setProm(false);
+$('#qalarm').onclick=()=>setProm(true);
+$('#qdel').onclick=()=>{const c=client(promKey);if(c)c.items.forEach(i=>delete i.prom);save();$('#dq').close();render();toast('Fecha quitada')};
+
+/* Alarma: crea un evento a las 9 a. m. en el calendario del celular, que es el que avisa */
+function alarm(c){
+  if(!c||!c.prom)return;
+  const D=c.prom.replace(/-/g,''),title=`Cobrarle a ${c.name} (${money(c.saldo)})`;
+  const info=`Quedó de pagar hoy ${money(c.saldo)}.${c.phone?' Celular: '+c.phone:''}`;
+  if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Inventario//ES','BEGIN:VEVENT','UID:'+uid()+'@inventario','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+      'DTSTART:'+D+'T090000','DTEND:'+D+'T091500','SUMMARY:'+title.replace(/[,;]/g,' '),'DESCRIPTION:'+info.replace(/[,;]/g,' '),
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title.replace(/[,;]/g,' '),'TRIGGER:PT0S','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='cobro-'+D+'.ics';a.click();
+  }else{
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Bogota';
+    window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+D+'T090000/'+D+'T091500&ctz='+encodeURIComponent(tz)+'&details='+encodeURIComponent(info),'_blank','noopener');
+  }
+}
+
 /* ---------- WhatsApp ---------- */
 const first=n=>{const w=String(n||'').trim().split(/\s+/);return /^(don|doña|dona|sr|sra|señor|señora|seño|profe)\.?$/i.test(w[0])?w.slice(0,2).join(' '):w[0]};
 function detail(L,showDue){
@@ -507,11 +583,20 @@ function message(type,c,L,v,n){
   const pick=a=>a[n%a.length];
   if(type==='cobro'){
     const D=c.items.filter(i=>saldo(i)>0),ab=sum(D,abonado);
-    const resumen=`${detail(D,true)}\n\nTotal: ${money(sum(D,final))}${ab?'\nYa abonaste: '+money(ab):''}\n*Pendiente: ${money(sum(D,saldo))}*`;
+    const lista=detail(D,true)+(ab?'\nYa abonaste: '+money(ab):''),total=money(sum(D,saldo));
     return pick([
-      `¡Hola${name}! 😊 ¿Cómo vas?\nTe comparto tu cuentica para que la tengas a la mano:\n\n${resumen}\n\nCuando puedas me cuentas cómo te queda más fácil. ¡Mil gracias! 💚${sign}`,
-      `¡Holaaa${name}! 🌷 Espero que estés muy bien.\nPaso a recordarte con cariño lo que tenemos pendiente:\n\n${resumen}\n\nPuede ser todo o un abonito, como se te facilite. ¡Gracias por tu apoyo! ✨${sign}`,
-      `¡Hola${name}! 👋 ¿Qué tal todo? Ojalá estés disfrutando tus productos.\nTe dejo el detalle de lo que falta:\n\n${resumen}\n\nMe avisas cuándo te queda bien y lo cuadramos 🤗${sign}`]);
+      `¡Hola${name}! 😊 ¿Cómo vas?\nTe comparto el detalle de tu compra. Actualmente tienes este valor pendiente de pago:\n\n${lista}\nTotal pendiente: ${total}\n\nCuando tengas oportunidad, puedes realizar el pago y confirmarme por aquí. ¡Muchas gracias por tu compra y por tu confianza! 💚${sign}`,
+      `¡Holaaa${name}! 🌷 Espero que estés muy bien.\nPaso a recordarte que tienes un saldo pendiente correspondiente a tu compra:\n\n${lista}\nTotal pendiente por pagar: ${total}\n\nPuedes realizar el pago completo o hacer un abono, según te quede más fácil. Cuando lo realices, me compartes el comprobante.\n¡Gracias por tu apoyo y por preferirnos! ✨${sign}`,
+      `¡Hola${name}! 👋 ¿Cómo estás? Espero que estés disfrutando mucho tus productos.\nTe escribo para hacer seguimiento al pago que tienes pendiente:\n\n${lista}\nSaldo pendiente: ${total}\n\nTe agradezco si me puedes indicar cuándo podrías hacer el pago para llevar el seguimiento de la cuenta.\n¡Muchas gracias! 🤗${sign}`]);
+  }
+  if(type==='prom'){
+    const D=c.items.filter(i=>saldo(i)>0),ab=sum(D,abonado);
+    const lista=detail(D,true)+(ab?'\nYa abonaste: '+money(ab):''),total=money(sum(D,saldo)),hoy=days(c.prom)>=0;
+    return pick(hoy?[
+      `¡Hola${name}! 😊 ¿Cómo vas?\nTe escribo porque quedamos en que hoy me hacías el pago de tu compra:\n\n${lista}\nTotal pendiente: ${total}\n\nCuando lo hagas, me compartes el comprobante por aquí. ¡Muchas gracias! 💚${sign}`,
+      `¡Holaaa${name}! 🌷 Espero que estés muy bien.\nTe recuerdo que hoy es el día que acordamos para el pago:\n\n${lista}\nTotal pendiente: ${total}\n\nSi hoy no te queda fácil pagar todo, también puedes hacer un abono. ¡Gracias por tu confianza! ✨${sign}`]:[
+      `¡Hola${name}! 😊 ¿Cómo estás?\nTe escribo porque habíamos quedado en que el pago era el ${flong(c.prom)} y aún lo veo pendiente:\n\n${lista}\nTotal pendiente: ${total}\n\n¿Me confirmas cuándo lo puedes hacer? Si te queda más fácil, también puedes hacer un abono. ¡Muchas gracias! 🤗${sign}`,
+      `¡Hola${name}! 🌷 Espero que estés muy bien.\nPaso a recordarte el pago que acordamos para el ${flong(c.prom)}:\n\n${lista}\nSaldo pendiente: ${total}\n\nCuéntame qué día te queda bien para hacerlo y así lo anoto. ¡Gracias! 💚${sign}`]);
   }
   if(type==='gracias'){
     const s=c.saldo?`Te queda pendiente: *${money(c.saldo)}*`:'¡Quedaste completamente al día! 🎉';
@@ -556,11 +641,12 @@ document.addEventListener('click',e=>{
   if(a==='paygroup'){const [due,camp]=JSON.parse(k),L=items.filter(x=>!x.paid&&x.due===due&&(x.camp||'')===camp),ids=L.map(x=>x.id);
     if(!confirm(`¿Ya pagaste ${money(sum(L,x=>x.cost||0))} a O Boticário?`))return;
     L.forEach(x=>x.paid=true);save();render();toast('Pago registrado',()=>{items.filter(x=>ids.includes(x.id)).forEach(x=>x.paid=false);save();render()})}
-  if(a==='del'&&i&&confirm('¿Eliminar "'+i.name+'"?'+(abonado(i)?' También se borran sus abonos.':''))){items=items.filter(x=>x.id!==i.id);save();render();toast('Producto eliminado',()=>{items.push(i);save();render()})}
   if(a==='more'){openC.has(k)?openC.delete(k):openC.add(k);render()}
   if(a==='ab')openAbono(k);
   if(a==='cedit'){const c=client(k);cliKey=k;$('#cn').value=c.name==='Sin nombre'?'':c.name;$('#cp').value=c.phone;$('#dc').showModal()}
-  if(a==='wcob')openWA('cobro',client(k));
+  if(a==='wcob'){const c=client(k);openWA(c&&c.prom&&days(c.prom)<=0?'prom':'cobro',c)}
+  if(a==='prom')openProm(k);
+  if(a==='alarm')alarm(client(k));
   if(a==='wrec'){const c=client(k);openWA('recibo',c,c.items)}
   if(a==='went')openWA('entrega',client(k));
   if(a==='deliver'){const c=client(k),L=c.items.filter(pending),ids=L.map(x=>x.id);L.forEach(x=>x.entregado=true);save();render();toast('Entrega registrada',()=>{items.filter(x=>ids.includes(x.id)).forEach(x=>x.entregado=false);save();render()})}
