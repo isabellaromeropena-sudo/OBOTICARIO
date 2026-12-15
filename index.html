@@ -585,7 +585,7 @@ function message(type,c,L,v,n){
     const D=c.items.filter(i=>saldo(i)>0),ab=sum(D,abonado);
     const lista=detail(D,true)+(ab?'\nYa abonaste: '+money(ab):''),total=money(sum(D,saldo));
     return pick([
-      `¡Hola${name}! 😊 ¿Cómo vas?\nTe comparto el detalle de tu compra. Actualmente tienes este valor pendiente de pago:\n\n${lista}\nTotal pendiente: ${total}\n\nCuando tengas oportunidad, puedes realizar el pago y confirmarme por aquí. ¡Muchas gracias por tu compra y por tu confianza! 💚${sign}`,
+      `¡Hola${name}! 😊 ¿Cómo vas?\nTe comparto el detalle de tu compra. Actualmente tienes este valor pendiente de pago:\n\n${lista}\nTotal pendiente: ${total}\n\nCuando te sea posible, agradecemos realizar el pago y compartirme la confirmación por este medio. Muchas gracias por tu compra y por la confianza depositada.${sign}`,
       `¡Holaaa${name}! 🌷 Espero que estés muy bien.\nPaso a recordarte que tienes un saldo pendiente correspondiente a tu compra:\n\n${lista}\nTotal pendiente por pagar: ${total}\n\nPuedes realizar el pago completo o hacer un abono, según te quede más fácil. Cuando lo realices, me compartes el comprobante.\n¡Gracias por tu apoyo y por preferirnos! ✨${sign}`,
       `¡Hola${name}! 👋 ¿Cómo estás? Espero que estés disfrutando mucho tus productos.\nTe escribo para hacer seguimiento al pago que tienes pendiente:\n\n${lista}\nSaldo pendiente: ${total}\n\nTe agradezco si me puedes indicar cuándo podrías hacer el pago para llevar el seguimiento de la cuenta.\n¡Muchas gracias! 🤗${sign}`]);
   }
